@@ -1,0 +1,8 @@
+{
+  "scope": "按显式顺序叠加字符串键值并追溯来源。同层重复、非法键和容量不足均不提交该层。",
+  "domain": "对 4 个可选层的全部组合检查最终值、来源及重复写入拒绝。",
+  "mutant": [
+    "        if id >= 0 && next.rows[id].layer == layer { return false; }",
+    "        if id >= 0 && next.rows[id].layer >= 0 { return false; }"
+  ]
+}
