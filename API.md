@@ -3,9 +3,16 @@
 建议导入名为 `config_layers`。以下为讨论用伪签名，未承诺 K ABI。
 
 ```text
-merge(layers)
-get(path)
-origin(path)
+reset(c)
+count(c) -> i64
+lookup(c, key) -> i64
+has(c, key) -> bool
+merge(c, layer, values) -> bool
+get(c, key) -> const u8[:]
+get_or(c, key, fallback) -> const u8[:]
+get_i64(c, key, fallback) -> i64
+origin(c, key) -> i64
+remove(c, key) -> bool
 ```
 
 | 契约 | 含义 |

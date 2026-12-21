@@ -2,6 +2,14 @@
 
 All notable changes to `k-config-layers` follow [SemVer 2.0.0](https://semver.org/) and the K ecosystem versioning policy.
 
+## [0.3.0] - 2026-12-21
+
+### Added
+- Added `reset`, `count`, `has`, `get_or`, `get_i64`, and `remove` to `config_layers`.
+
+### Changed
+- Removed redundant per-merge `LayerTrack` allocation and switched to single-pass `key=value` parsing.
+
 ## [0.2.2] - 2026-12-21
 
 ### Performance & Verification
