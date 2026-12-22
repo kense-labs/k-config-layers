@@ -1,10 +1,10 @@
 # 有限域契约验证
 
-- 实现提交 `7292775bb4ef2a731c5cdb03eab27c72529ab31b`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
+- 实现提交 `254be87479336c75dc5ceda4a1dc6fae0efd152e`，工具 `k v0.8.5 (runtime 05df1a2ae2ee)`
 - [端到端程序](../tests/e2e.k) 通过。验证范围为按显式顺序叠加字符串键值并追溯来源。同层重复、非法键和容量不足均不提交该层。
 - [独立判据及枚举](model.k) 生成 16 个观察值，期望为真的有 15 个，为假的有 1 个。
 - 输入边界为对 4 个可选层的全部组合检查最终值、来源及重复写入拒绝。
-- 契约文件 SHA-256 为 `bdf6e6f2cee4efa92e5b8373638daf9b5a6df1f703f3072bb079bda0cdc3fa7b`。
+- 契约文件 SHA-256 为 `e01d025ef462674577d8e221fd1f83f1cf87b081f7e9811a185f67716622a71d`。
 
 ## 结果
 
@@ -21,7 +21,7 @@ TLC 穷举前 N−1 和全部 N 个观察值。每个编号由 K 测试程序的
 
 ## 反例
 
-在临时副本把 `        if id >= 0 && next.rows[id].layer == layer { return false; }` 改为 `        if id >= 0 && next.rows[id].layer >= 0 { return false; }` 后，第 3 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
+在临时副本把 `var id = lookup(c, key);` 改为 `var id = lookup(c, key); if id >= 0 { return false; }` 后，第 3 号观察值出现反例。预期 1，实际 1，后置条件 0。模型中反转 Observed 判断也触发 ContractHolds 违规。原始源码未被更改。
 
 ## 复核
 
